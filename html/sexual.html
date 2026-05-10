@@ -1,0 +1,226 @@
+<?php include 'link.php'; ?>
+<?php include 'banner.php'; ?>
+
+<?php include 'nav.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <style>
+    body {
+        
+     
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+    }
+
+    .container1 {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      color: #1a3c6d;
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 8px; font-size: 1.8rem; }
+    h2 { margin: 25px 0 15px; font-size: 1.35rem; border-bottom: 2px solid #dee2e6; padding-bottom: 6px; }
+
+    .intro-text {
+      text-align: center;
+      margin: 20px 0 30px;
+      font-size: 1.02rem;
+    }
+
+    /* ──────────────── Desktop Table ──────────────── */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    th {
+      background-color: #1a3c6d;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) { background-color: #f8fbff; }
+    tr:hover { background-color: #eef4ff; }
+
+    .center { text-align: center; }
+    .highlight-chair { background-color: #fff3cd !important; font-weight: bold; }
+
+    /* ──────────────── Mobile Card View (labels + values) ──────────────── */
+    @media screen and (max-width: 767px) {
+
+      .table-wrapper { overflow-x: visible; }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        position: absolute;
+        left: -9999px;
+        top: -9999px;
+      }
+
+      tr {
+        margin-bottom: 24px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+      }
+
+      td {
+        border: none;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+        padding: 12px 15px 12px 50%;
+        text-align: right;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
+      td:before {
+        position: absolute;
+        top: 12px;
+        left: 15px;
+        width: 45%;
+        padding-right: 12px;
+        white-space: normal;
+        content: attr(data-label);
+        text-align: left;
+        font-weight: 600;
+        color: #1a3c6d;
+        word-wrap: break-word;
+      }
+
+      td:last-child { border-bottom: none; }
+
+      /* Make sure SL.NO label shows correctly */
+      td:first-child:before { content: "Sl. No"; }
+
+      .center { text-align: right; }
+    }
+
+    @media screen and (max-width: 480px) {
+      td { padding-left: 48%; }
+      td:before { width: 46%; font-size: 0.95rem; }
+      .container1 { padding: 15px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container1">
+    <h1>Formation of Sexual Harassment Committee</h1>
+    <h2>Karnataka Handloom Technology Institute, Gadag</h2>
+
+    <div class="intro-text">
+      <p><strong>The Sexual Harassment Committee</strong> for this institute is reconstituted for the year <strong>2025-26</strong> with the following members.</p>
+    </div>
+
+    <h2>Details of the Committee Members</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="center">SL. NO</th>
+            <th>NAME</th>
+            <th>DESIGNATION</th>
+            <th>CONTACT NO.</th>
+            <th>POSITION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-chair">
+            <td class="center" data-label="SL. NO">01</td>
+            <td data-label="NAME">Smt. Sumalatha D.</td>
+            <td data-label="DESIGNATION">Joint Director / Principal</td>
+            <td data-label="CONTACT NO.">9916143619</td>
+            <td data-label="POSITION"><strong>Chairman</strong></td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">02</td>
+            <td data-label="NAME">Shri. A. C. Kumari</td>
+            <td data-label="DESIGNATION">Lecturer</td>
+            <td data-label="CONTACT NO.">92442894142</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">03</td>
+            <td data-label="NAME">Shri. R. B. Mamadadapur</td>
+            <td data-label="DESIGNATION">Lecturer</td>
+            <td data-label="CONTACT NO.">88884151953</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">04</td>
+            <td data-label="NAME">Shri. M. H. Hallikeri</td>
+            <td data-label="DESIGNATION">Lecturer</td>
+            <td data-label="CONTACT NO.">94448579096</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">05</td>
+            <td data-label="NAME">Smt. Gourawwa P Kumbhar</td>
+            <td data-label="DESIGNATION">Lecturer</td>
+            <td data-label="CONTACT NO.">97338871424</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">06</td>
+            <td data-label="NAME">Kumari. Tejaswini Hugar</td>
+            <td data-label="DESIGNATION">Representative of Students</td>
+            <td data-label="CONTACT NO.">8217345781</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">07</td>
+            <td data-label="NAME">Kumari. Bhuvaneswari U</td>
+            <td data-label="DESIGNATION">Representative of Students</td>
+            <td data-label="CONTACT NO.">8660141949</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+          <tr>
+            <td class="center" data-label="SL. NO">08</td>
+            <td data-label="NAME">Kumari. Swati Mugalii</td>
+            <td data-label="DESIGNATION">Representative of Students</td>
+            <td data-label="CONTACT NO.">6361054721</td>
+            <td data-label="POSITION">Member</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="text-align:center; margin-top:35px; color:#666; font-size:0.9rem;">
+      Karnataka Handloom Technology Institute, Gadag • 2025-26
+    </p>
+  </div>
+
+</body>
+</html>
+
+<?php include 'footer.php'; ?>

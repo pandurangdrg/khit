@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ultra-Smooth 3D Carousel – 2026 Edition</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a15;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      height: 92vh;
+      min-height: 540px;
+      overflow: hidden;
+      perspective: 2400px;
+      perspective-origin: 50% 35%;
+      background: radial-gradient(circle at 50% 20%, #1a1a3a, #000);
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1.3s cubic-bezier(0.16, 1, 0.29, 1);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateZ(-800px) scale(0.92);
+      transition: 
+        opacity 2.8s cubic-bezier(0.16, 1, 0.29, 1),
+        transform 2.8s cubic-bezier(0.16, 1, 0.29, 1);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateZ(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+      transition: 
+        transform 3s cubic-bezier(0.22, 1.2, 0.36, 1),
+        filter 3s ease,
+        box-shadow 3s ease;
+      transform: scale(1.05);
+      filter: brightness(0.94) contrast(1.03);
+      will-change: transform, filter, box-shadow;
+    }
+
+    /* Hover – dramatic but very smooth */
+    .slide.active:hover img {
+      transform: scale(1.32) translateZ(160px);
+      filter: brightness(1.45) contrast(1.28) saturate(1.4);
+      box-shadow: 0 90px 200px rgba(0,0,0,0.95), inset 0 0 160px rgba(255,255,255,0.28);
+      animation: pulseGlow 2.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%   { filter: brightness(1.45) contrast(1.28) saturate(1.4); }
+      100% { filter: brightness(1.62) contrast(1.38) saturate(1.62); }
+    }
+
+    /* Shine – long & elegant movement */
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        transparent 38%,
+        rgba(255,255,255,0.48) 50%,
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 1.4s cubic-bezier(0.16, 1, 0.29, 1);
+      pointer-events: none;
+      border-radius: 20px;
+    }
+
+    .slide.active:hover::after {
+      opacity: 1;
+      animation: shineMove 4s infinite linear;
+    }
+
+    @keyframes shineMove {
+      0%   { background-position: -400% -400%; }
+      100% { background-position: 400% 400%; }
+    }
+
+    /* Content – luxurious staggered entrance */
+    .slide-content {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.84) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 5vw 8vw 5.5vw;
+      color: white;
+      opacity: 0;
+      transform: translateY(140px) translateZ(120px);
+      transition: 
+        opacity 2.2s cubic-bezier(0.16, 1, 0.29, 1) 0.5s,
+        transform 2.2s cubic-bezier(0.22, 1.2, 0.36, 1) 0.5s;
+    }
+
+    .slide.active .slide-content {
+      opacity: 1;
+      transform: translateY(0) translateZ(160px);
+    }
+
+    .slide h2 {
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      margin-bottom: 0.8rem;
+      font-weight: 900;
+      letter-spacing: -3px;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.9);
+    }
+
+    .slide p {
+      font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+      max-width: 680px;
+      opacity: 0.95;
+    }
+
+    /* Controls – smoother hover */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) translateZ(240px);
+      width: 74px;
+      height: 74px;
+      background: rgba(255,255,255,0.09);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      color: white;
+      font-size: 2.2rem;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.29, 1);
+      z-index: 20;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.24);
+      transform: translateY(-50%) translateZ(340px) scale(1.2);
+    }
+
+    .prev { left: 4.5vw; }
+    .next { right: 4.5vw; }
+
+    .dots {
+      position: absolute;
+      bottom: 4rem;
+      left: 50%;
+      transform: translateX(-50%) translateZ(180px);
+      display: flex;
+      gap: 20px;
+      z-index: 15;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.29, 1);
+    }
+
+    .dot.active {
+      background: white;
+      transform: scale(1.55);
+      box-shadow: 0 0 30px rgba(255,255,255,0.8);
+    }
+
+    /* Speed control */
+    .speed-control {
+      position: absolute;
+      bottom: 7rem;
+      left: 50%;
+      transform: translateX(-50%) translateZ(180px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,0.09);
+      backdrop-filter: blur(16px);
+      padding: 16px 28px;
+      border-radius: 50px;
+      color: white;
+      z-index: 15;
+    }
+
+    .speed-control label { font-size: 1.1rem; white-space: nowrap; }
+    .speed-control input { width: 170px; accent-color: #fff; }
+    .speed-control span { font-size: 1.1rem; min-width: 50px; text-align: right; }
+
+    @media (max-width: 700px) {
+      .nav-btn { width: 60px; height: 60px; font-size: 1.8rem; }
+      .slide-content { padding: 9vw 7vw 8vw; }
+      .carousel-wrapper { perspective: 1800px; }
+      .speed-control { flex-direction: column; gap: 12px; padding: 14px 24px; }
+      .speed-control input { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="carousel-wrapper" id="carouselWrapper">
+  <div class="carousel" id="carousel">
+
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85" alt="Mountain">
+      <div class="slide-content">
+        <div>
+          <h2>Ancient Summits</h2>
+          <p>Standing tall through millennia of silence</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85" alt="Ocean">
+      <div class="slide-content">
+        <div>
+          <h2>Infinite Blue</h2>
+          <p>Where the horizon swallows every thought</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1511300636408-a991f0891c02?w=1600&q=85" alt="City lights">
+      <div class="slide-content">
+        <div>
+          <h2>Electric Pulse</h2>
+          <p>The heartbeat of a city that never rests</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="nav-btn prev" onclick="prevSlide()">←</button>
+  <button class="nav-btn next" onclick="nextSlide()">→</button>
+
+  <div class="dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+  </div>
+
+  <div class="speed-control">
+    <label for="speedSlider">Speed:</label>
+    <input type="range" id="speedSlider" min="1000" max="10000" value="4800" step="500">
+    <span id="speedValue">4.8s</span>
+  </div>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const total = slides.length;
+  const wrapper = document.getElementById('carouselWrapper');
+  const carousel = document.getElementById('carousel');
+  const speedSlider = document.getElementById('speedSlider');
+  const speedValue = document.getElementById('speedValue');
+
+  let intervalTime = parseInt(speedSlider.value);
+  let auto = setInterval(nextSlide, intervalTime);
+
+  function update() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function nextSlide() {
+    current = (current + 1) % total;
+    update();
+  }
+
+  function prevSlide() {
+    current = (current - 1 + total) % total;
+    update();
+  }
+
+  function goToSlide(idx) {
+    current = idx;
+    update();
+  }
+
+  speedSlider.addEventListener('input', () => {
+    intervalTime = parseInt(speedSlider.value);
+    speedValue.textContent = `${(intervalTime / 1000).toFixed(1)}s`;
+    clearInterval(auto);
+    auto = setInterval(nextSlide, intervalTime);
+  });
+
+  wrapper.addEventListener('mouseenter', () => clearInterval(auto));
+  wrapper.addEventListener('mouseleave', () => auto = setInterval(nextSlide, intervalTime));
+
+  wrapper.addEventListener('mousemove', e => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotY = (x - 0.5) * 16;
+    const rotX = (0.5 - y) * 10;
+    carousel.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  });
+
+  wrapper.addEventListener('mouseleave', () => {
+    carousel.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+
+  let touchStartX = 0;
+  wrapper.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  wrapper.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 70) {
+      diff > 0 ? nextSlide() : prevSlide();
+    }
+  });
+</script>
+
+</body>
+</html>

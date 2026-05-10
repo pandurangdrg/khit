@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toppers & Handloom Techniques - Karnataka Handloom Technology Institute (KHTI), Gadag</title>
+    <style>
+        body {
+            font-family: 'Arial', Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f8f9fa, #fff3e6);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            animation: fadeIn 1.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #d35400;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.6em;
+        }
+        h2 {
+            text-align: center;
+            color: #444;
+            margin: 50px 0 25px;
+            font-size: 1.9em;
+            border-bottom: 3px solid #d35400;
+            padding-bottom: 12px;
+        }
+        .intro, .footer-note {
+            text-align: center;
+            color: #555;
+            margin-bottom: 50px;
+            font-size: 1.1em;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1em;
+        }
+        th, td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: linear-gradient(#d35400, #c24100);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        tr:nth-child(even) { background: #fafafa; }
+        tr:hover { background: #fff8f2; }
+
+        #searchInput {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            margin: 20px auto;
+            display: block;
+            border: 1px solid #d35400;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .techniques-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .technique-card {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1200px;
+            animation: cardEntry 0.9s ease-out forwards;
+            opacity: 0;
+        }
+
+        .technique-card:nth-child(1) { animation-delay: 0.15s; }
+        .technique-card:nth-child(2) { animation-delay: 0.25s; }
+        .technique-card:nth-child(3) { animation-delay: 0.35s; }
+        .technique-card:nth-child(4) { animation-delay: 0.45s; }
+
+        @keyframes cardEntry {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            box-shadow: 0 14px 35px rgba(211, 84, 0, 0.14);
+        }
+
+        .technique-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.5s ease;
+        }
+
+        .technique-card:hover img {
+            transform: scale(1.04);
+            filter: brightness(1.03);
+        }
+
+        .technique-card h3 {
+            color: #d35400;
+            margin: 18px 20px 8px;
+            font-size: 1.3em;
+            transition: color 0.4s ease;
+        }
+
+        .technique-card:hover h3 {
+            color: #b63e00;
+        }
+
+        .technique-card p {
+            margin: 0 20px 22px;
+            font-size: 0.96em;
+            color: #555;
+        }
+
+        /* Mobile adjustments */
+        @media screen and (max-width: 768px) {
+            .container { padding: 25px; margin: 20px; }
+            .techniques-section { gap: 24px; }
+            .technique-card:hover { transform: translateY(-3px) scale(1.008); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Toppers of Karnataka Handloom Technology Institute</h1>
+    <p class="intro">
+        Celebrating academic excellence at KHTI, Narasapur, Gadag-Betageri<br>
+        Department of Handlooms & Textiles, Government of Karnataka
+    </p>
+
+    <input type="text" id="searchInput" placeholder="Search by Name, Reg. No, or Percentage...">
+
+    <!-- Second Semester Toppers -->
+    <h2>Second Semester Toppers</h2>
+    <div class="table-wrapper">
+        <table id="toppersTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0, 'toppersTable')">Sl. No</th>
+                    <th onclick="sortTable(1, 'toppersTable')">Reg. No</th>
+                    <th onclick="sortTable(2, 'toppersTable')">Name</th>
+                    <th onclick="sortTable(3, 'toppersTable')">Total Marks</th>
+                    <th onclick="sortTable(4, 'toppersTable')">Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td data-label="Sl. No">01</td><td data-label="Reg. No">250098887</td><td data-label="Name">Pavitra Narayan Janiwarad</td><td data-label="Total Marks">685</td><td data-label="Percentage">76.11%</td></tr>
+                <tr><td data-label="Sl. No">02</td><td data-label="Reg. No">24009466</td><td data-label="Name">Sanjana Ravi Malekar</td><td data-label="Total Marks">621</td><td data-label="Percentage">69.00%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Fifth Semester Toppers -->
+    <h2>Fifth Semester Toppers</h2>
+    <div class="table-wrapper">
+        <table id="toppersTable2">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0, 'toppersTable2')">Sl. No</th>
+                    <th onclick="sortTable(1, 'toppersTable2')">Reg. No</th>
+                    <th onclick="sortTable(2, 'toppersTable2')">Name</th>
+                    <th onclick="sortTable(3, 'toppersTable2')">Total Marks</th>
+                    <th onclick="sortTable(4, 'toppersTable2')">Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td data-label="Sl. No">01</td><td data-label="Reg. No">240098883</td><td data-label="Name">Rakshita Malipati</td><td data-label="Total Marks">873</td><td data-label="Percentage">87.30%</td></tr>
+                <tr><td data-label="Sl. No">02</td><td data-label="Reg. No">23009448</td><td data-label="Name">Salera Sagar</td><td data-label="Total Marks">838</td><td data-label="Percentage">83.80%</td></tr>
+                <tr><td data-label="Sl. No">03</td><td data-label="Reg. No">23009450</td><td data-label="Name">Sudarshan S B</td><td data-label="Total Marks">763</td><td data-label="Percentage">76.30%</td></tr>
+                <tr><td data-label="Sl. No">04</td><td data-label="Reg. No">240098880</td><td data-label="Name">Amruta Ravi Malekar</td><td data-label="Total Marks">728</td><td data-label="Percentage">72.80%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Handloom Techniques -->
+    <h2>Handloom Weaving Techniques in Karnataka</h2>
+    <p class="intro">
+        Explore traditional handloom techniques taught and preserved at KHTI.
+    </p>
+    <div class="techniques-section">
+        <div class="technique-card">
+            <img src="https://images.pexels.com/photos/4219611/pexels-photo-4219611.jpeg" alt="Handloom Weaving">
+            <h3>Ilkal Saree Weaving (Tope Teni)</h3>
+            <p>Unique loop interlacing method joining body and pallu warp threads. Bold colors and high durability.</p>
+        </div>
+        <div class="technique-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Sambalpuri_Ikat_weaving_loom_%28Tanta%29_from_Odisha.jpg" alt="Ikat Loom">
+            <h3>Molkalmuru Silk Weave</h3>
+            <p>Intricate nature-inspired motifs in pure silk, known for fine detail and lightweight elegance.</p>
+        </div>
+        <div class="technique-card">
+            <img src="https://caleidoscope.in/wp-content/uploads/2022/11/Traditional-Dresses-of-Punjab-Parandi.jpg" alt="Traditional Saree">
+            <h3>Patteda Anchu Sari Weave</h3>
+            <p>Plain weave with checked patterns — simple, versatile, and rooted in rural Karnataka heritage.</p>
+        </div>
+        <div class="technique-card">
+            <img src="https://lifestyle.sustainability-directory.com/wp-content/uploads/2025/11/Botanical-Infusion-Encapsulation-Demonstrating-Parsley-Leaf-and-Apiaceae-Seed-Preservation.jpg" alt="Durries Weaving">
+            <h3>Navalgund Durries & Jamkhan</h3>
+            <p>Flat-woven geometric rugs using cotton/wool with knotting and interlocking techniques.</p>
+        </div>
+    </div>
+
+    <p class="footer-note">
+        Congratulations to all toppers!<br>
+        Visit <a href="https://khtigadag.ac.in/" style="color:#d35400;">khtigadag.ac.in</a> for more updates.
+    </p>
+</div>
+
+<script>
+// Table Sorting
+function sortTable(n, tableId) {
+    var table = document.getElementById(tableId), switching = true, dir = "asc", switchcount = 0;
+    while (switching) {
+        switching = false;
+        var rows = table.rows;
+        for (var i = 1; i < (rows.length - 1); i++) {
+            var shouldSwitch = false;
+            var x = rows[i].getElementsByTagName("TD")[n];
+            var y = rows[i + 1].getElementsByTagName("TD")[n];
+            var xVal = isNaN(parseFloat(x.innerHTML)) ? x.innerHTML.toLowerCase() : parseFloat(x.innerHTML);
+            var yVal = isNaN(parseFloat(y.innerHTML)) ? y.innerHTML.toLowerCase() : parseFloat(y.innerHTML);
+            if (dir == "asc" ? xVal > yVal : xVal < yVal) {
+                shouldSwitch = true; break;
+            }
+        }
+        if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true; switchcount++;
+        } else if (switchcount == 0 && dir == "asc") {
+            dir = "desc"; switching = true;
+        }
+    }
+}
+
+// Search
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    var input = this.value.toLowerCase();
+    document.querySelectorAll('table').forEach(table => {
+        table.querySelectorAll('tbody tr').forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(input) ? '' : 'none';
+        });
+    });
+});
+
+// Very subtle mouse-follow tilt
+document.querySelectorAll('.technique-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const tiltX = (y - centerY) / centerY * 4;   // max ~4°
+        const tiltY = (centerX - x) / centerX * 5;   // slightly asymmetric feel
+        card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.015) translateY(-5px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1) translateY(0)';
+    });
+});
+</script>
+
+</body>
+</html>

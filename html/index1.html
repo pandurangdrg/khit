@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karnataka Handloom Technology Institute | Narasapur, Gadag</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f5f0;
+      color: #2c2c2c;
+      line-height: 1.5;
+    }
+    .header {
+      background: linear-gradient(135deg, #c8102e 0%, #d32f2f 45%, #ff9933 75%, #138808 100%);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      position: relative;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1585487000160-6ebcfceb0d26?auto=format&fit=crop&q=60&w=800') repeat;
+      opacity: 0.04; /* Very subtle handloom weave texture */
+      pointer-events: none;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .emblem-container {
+      margin-bottom: 1.8rem;
+    }
+    .emblem {
+      height: 10rem;
+      width: auto;
+      filter: drop-shadow(0 5px 12px rgba(0,0,0,0.5));
+      transition: transform 0.3s ease;
+    }
+    .emblem:hover { transform: scale(1.05); }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .logo-side {
+      height: 7rem;
+      width: auto;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.4));
+      transition: transform 0.3s ease;
+    }
+    .logo-side:hover { transform: scale(1.08); }
+    .title-main {
+      flex: 1;
+      text-align: center;
+    }
+    .title-main .govt {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #fffde7;
+      margin-bottom: 0.5rem;
+    }
+    .title-main h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.6);
+      margin-bottom: 0.6rem;
+    }
+    .title-main h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      opacity: 0.97;
+    }
+    .address {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.25);
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Enhanced Mobile Responsiveness */
+    @media (max-width: 1024px) {
+      .emblem { height: 8rem; }
+      .logo-side { height: 6rem; }
+      .title-main h1 { font-size: 2.4rem; }
+      .title-main h2 { font-size: 1.4rem; }
+    }
+    @media (max-width: 768px) {
+      .header { padding: 2rem 1rem 1.8rem; }
+      .top-bar { flex-direction: column; gap: 1.2rem; }
+      .emblem { height: 7rem; margin-bottom: 1.5rem; }
+      .title-main h1 { font-size: 2.2rem; }
+      .title-main h2 { font-size: 1.3rem; }
+      .address { font-size: 1.1rem; padding: 0.9rem 2rem; }
+    }
+    @media (max-width: 480px) {
+      .emblem { height: 6rem; }
+      .logo-side { height: 5.5rem; }
+      .title-main h1 { font-size: 1.9rem; letter-spacing: 1.8px; }
+      .title-main .govt { font-size: 1.2rem; }
+      .address { font-size: 1rem; padding: 0.8rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+
+      <!-- Government of Karnataka Emblem – Top Center -->
+      <div class="emblem-container">
+        <img src="img/govt.png" 
+             alt="Government of Karnataka Official Emblem - Gandaberunda" class="emblem">
+      </div>
+
+      <div class="top-bar">
+        <div class="logo-left">
+          <!-- Replace with real dept logo if available; placeholder for now -->
+          <img src="img/dept1.png" alt="Department of Handlooms & Textiles" class="logo-side">
+        </div>
+
+        <div class="title-main">
+          <div class="govt">GOVERNMENT OF KARNATAKA</div>
+          <h1>KARNATAKA HANDLOOM TECHNOLOGY INSTITUTE</h1>
+          <h2>DEPARTMENT OF HANDLOOMS & TEXTILES</h2>
+        </div>
+
+        <div class="logo-right">
+          <!-- Replace with real KHTI logo if you have one -->
+          <img src="img/hlogo1.png" alt="KHTI Institute Logo" class="logo-side">
+        </div>
+      </div>
+
+      <div class="address">
+        NARASAPUR, GADAG - BETAGERI - 582102<br>District: Gadag, Karnataka
+      </div>
+
+    </div>
+  </header>
+
+</body>
+</html>

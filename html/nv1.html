@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KHTI College - Responsive Header & Banner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* Banner Image - Fully Responsive */
+    .banner-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;              /* Keeps aspect ratio + covers area */
+      object-position: center;
+      max-height: 280px;              /* Desktop max height */
+      min-height: 160px;              /* Minimum on small screens */
+    }
+
+    /* Overlay for better text visibility (optional) */
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,29,55,0.45), rgba(10,29,55,0.65));
+      pointer-events: none;
+    }
+
+    /* Header (navbar) - stays below banner */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #0a1d37 0%, #112b4e 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+      transition: all 0.4s ease;
+    }
+
+    nav {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 1.2rem 5vw;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+    }
+
+    .nav-links li a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.08rem;
+      padding: 0.85rem 0.65rem;
+      position: relative;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      color: #ffd700;
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255,215,0,0.08);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0; left: 50%;
+      background: #ffd700;
+      box-shadow: 0 0 10px #ffd70060;
+      transition: width 0.4s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Mega Menu - same as before */
+    .mega-dropdown { position: relative; }
+
+    .mega-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 29, 55, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 1999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .mega-menu-overlay.active { opacity: 1; visibility: visible; }
+
+    .mega-menu {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 92%;
+      max-width: 1150px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #0f2b52, #1a3a68);
+      border-radius: 18px;
+      box-shadow: 0 25px 90px rgba(0,0,0,0.75);
+      padding: 3.5rem 4.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2000;
+    }
+
+    .mega-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ... rest of mega menu, close-btn, columns, hamburger styles ... */
+
+    /* Content starts below header + banner */
+    main {
+      padding-top: 1rem; /* small spacing after banner */
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .banner-img {
+        max-height: 220px;
+      }
+      nav {
+        padding: 1rem 4vw;
+      }
+      .nav-links {
+        gap: 1.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .banner-img {
+        max-height: 180px;
+      }
+      nav {
+        padding: 0.9rem 5vw;
+      }
+      .nav-links {
+        gap: 1.5rem;
+        font-size: 0.98rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .banner-img {
+        max-height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Banner image before navigation bar -->
+    <img 
+      src="img/banner.png" 
+      alt="KHTI College Banner - Karnataka Handloom Technology Institute" 
+      class="banner-img"
+    >
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">AboutUs</a></li>
+        <li><a href="#">Faculties</a></li>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Toppers</a></li>
+        <li><a href="#">Placements</a></li>
+        <li><a href="#">Activities</a></li>
+        <li><a href="#">Approvals</a></li>
+        <li class="mega-dropdown">
+          <a href="#" id="committeesTrigger">Committees</a>
+        </li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Grievances</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mega Menu (same as before) -->
+  <div class="mega-menu-overlay" id="megaOverlay">
+    <div class="mega-menu" id="megaMenu">
+      <button class="close-btn" id="closeMenu">×</button>
+      <!-- Your mega-content columns here -->
+      <div class="mega-content">
+        <!-- ... Student Welfare, Inclusion & Discipline, Quality & Innovation ... -->
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <h1>KHTI College Portal</h1>
+    <p style="font-size:1.35rem; max-width:800px; margin:2rem auto;">
+      Banner image now perfectly responsive and appears before navigation bar.<br>
+      It adjusts height automatically on mobile/tablet/desktop.
+    </p>
+  </main>
+
+  <script>
+    // Your existing mega menu + hamburger script
+    const trigger = document.getElementById('committeesTrigger');
+    const overlay = document.getElementById('megaOverlay');
+    const menu = document.getElementById('megaMenu');
+    const closeBtn = document.getElementById('closeMenu');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    trigger?.addEventListener('click', e => {
+      e.preventDefault();
+      overlay?.classList.add('active');
+      menu?.classList.add('active');
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      overlay?.classList.remove('active');
+      menu?.classList.remove('active');
+    });
+
+    overlay?.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        menu?.classList.remove('active');
+      }
+    });
+
+    hamburger?.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

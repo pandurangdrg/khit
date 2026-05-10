@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Notice Board & Introduction - KHTI</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a3c6d;
+      --accent: #fd7e14;
+      --accent-dark: #e65100;
+      --accent-glow: #ff9800;
+      --light: #f8f9fa;
+      --dark: #0d1117;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+      color: #222;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0 0 L10 10 M0 10 L10 0 M20 0 L30 10 M20 10 L30 0" stroke="%23ff980020" stroke-width="1" opacity="0.15"/></svg>');
+      background-repeat: repeat;
+    }
+
+    .container-fluid {
+      padding: 4rem 1.5rem;
+    }
+
+    .notice-board {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      padding: 2.2rem;
+      height: 540px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .notice-board:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(253,126,20,0.35);
+    }
+
+    .notice-title-wrapper {
+      position: relative;
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .notice-title-strip {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 84%;
+      height: 100px;
+      background: linear-gradient(90deg, #ff6f00, #fd7e14, #ffb74d, #ff9800);
+      background-size: 300% 100%;
+      border-radius: 50px;
+      opacity: 0.96;
+      z-index: 0;
+      box-shadow: 0 12px 40px rgba(253,126,20,0.8), 0 0 40px rgba(255,152,0,0.6);
+      animation: shineBright 4s ease-in-out infinite;
+    }
+
+    @keyframes shineBright {
+      0% { background-position: 0% 50%; box-shadow: 0 12px 40px rgba(253,126,20,0.8); }
+      50% { background-position: 200% 50%; box-shadow: 0 25px 70px rgba(255,152,0,1); }
+      100% { background-position: 0% 50%; box-shadow: 0 12px 40px rgba(253,126,20,0.8); }
+    }
+
+    .notice-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 0.8rem 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+
+    .notice-bell {
+      font-size: 1.8rem;
+      color: #fff176;
+      filter: drop-shadow(0 2px 6px rgba(255,255,255,0.6));
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .notice-title:hover .notice-bell {
+      animation: ringBell 0.9s ease-in-out;
+      transform: scale(1.4) rotate(10deg);
+      color: #ffeb3b;
+      filter: drop-shadow(0 6px 18px #ffeb3b);
+    }
+
+    @keyframes ringBell {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+      75% { transform: rotate(-12deg); }
+    }
+
+    .notice-scroll {
+      height: 440px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.5s ease;
+    }
+
+    .notice-scroll:hover {
+      animation-play-state: paused;
+    }
+
+    .notice-list {
+      animation: scrollUp 50s linear infinite;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .notice-item {
+      background: white;
+      border-left: 6px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .notice-item a {
+      color: #1a3c6d;
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.4s ease;
+    }
+
+    .notice-item a:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+      text-decoration: underline;
+    }
+
+    .notice-item:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(253,126,20,0.35);
+      border-left-color: #ff6f00;
+    }
+
+    .notice-icon {
+      font-size: 1.3rem;
+      color: var(--accent);
+      transition: all 0.4s ease;
+    }
+
+    .notice-item:hover .notice-icon {
+      transform: rotate(20deg);
+    }
+
+    @keyframes scrollUp {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2, #ffcc80);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      padding: 3rem;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .intro-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 70px rgba(253,126,20,0.3);
+    }
+
+    .intro-title {
+      font-size: 2.6rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff6f00, #fd7e14, #ffb74d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .intro-title::after {
+      content: '';
+      width: 160px;
+      height: 7px;
+      background: var(--accent);
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(253,126,20,0.5);
+    }
+
+    .intro-text {
+      font-size: 1.18rem;
+      line-height: 1.95;
+      color: #222;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .intro-text:hover {
+      color: #000;
+      transform: translateX(8px);
+    }
+
+    .highlight {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+      .notice-board { height: 500px; }
+      .notice-scroll { height: 400px; }
+    }
+
+    @media (max-width: 768px) {
+      .notice-board, .intro-card { margin-bottom: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row g-5">
+
+      <!-- Notice Board -->
+      <div class="col-lg-6">
+        <div class="notice-board" data-aos="fade-right">
+          <div class="notice-title-wrapper">
+            <div class="notice-title-strip"></div>
+            <h2 class="notice-title">
+              <i class="fas fa-bell notice-bell"></i> Student Notice Board
+            </h2>
+          </div>
+          <div class="notice-scroll" id="noticeScroller">
+            <div class="notice-list">
+              <div class="notice-item">
+                <a href="/notices/intra-college-collage-making-24-march-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  Intra college activity of Collage Making was organized for BCA/MCA students in the institute premises on <strong>24th March 2022</strong>.
+                </a>
+              </div>
+
+              <div class="notice-item">
+                <a href="/events/talent-hunt-show-him-campus-14-april-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  A <strong>Talent hunt Show</strong> is organized in HIM Campus to hunt the talented students on <strong>14th April 2022</strong>.
+                </a>
+              </div>
+
+              <div class="notice-item">
+                <a href="/notices/debate-competition-3-april-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  HIM has organized <strong>Debate competition</strong> held on <strong>3rd April 2022</strong>. Students have participated in activity with full enthusiasm.
+                </a>
+              </div>
+
+              <div class="notice-item">
+                <a href="/notices/management-department-event-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  Management Department has organized an event with full enthusiasm.
+                </a>
+              </div>
+
+              <!-- Loop items -->
+              <div class="notice-item">
+                <a href="/notices/intra-college-collage-making-24-march-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  Intra college activity of Collage Making was organized for BCA/MCA students in the institute premises on <strong>24th March 2022</strong>.
+                </a>
+              </div>
+              <div class="notice-item">
+                <a href="/events/talent-hunt-show-him-campus-14-april-2022" target="_blank">
+                  <i class="fas fa-calendar-alt notice-icon"></i>
+                  A <strong>Talent hunt Show</strong> is organized in HIM Campus to hunt the talented students on <strong>14th April 2022</strong>.
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="col-lg-6">
+        <div class="intro-card" data-aos="fade-left" data-aos-delay="200">
+          <h2 class="intro-title">INTRODUCTION</h2>
+
+          <p class="intro-text">
+            The <span class="highlight">Handloom Industry</span> is the biggest and most important cottage industry in India providing employment to large number of people in India after Agriculture. It provides employment in urban and rural areas in various forms. The craftsmanship of Indian weaver is world famous in urban and Indian Handloom Industry was not having trained technical personnel and was solely dependent on the expertise and knowledge passed on from generation to generation for its survival and development.
+          </p>
+
+          <p class="intro-text">
+            Institutes of Handloom Technology were established by the Government of India with the prime objective of providing technical personnel to the Indian Handloom Industry.
+          </p>
+
+          <p class="intro-text">
+            <span class="highlight">Karnataka Handloom Technology Institute</span> was established in the year 1994. The main object was to provide quality education with super specialized skills so that trained technocrats can be provided for Textile sector. Also Karnataka is very famous for manufacturing textile products such as <span class="highlight">Mysore silk sarees, Ilkal Sarees, Monakalmurmu Sarees, Guledagudda Khana, Betageri Silk Sarees, Dhotis</span> etc.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1200,
+      once: true,
+      easing: 'ease-out-quart'
+    });
+  </script>
+
+  <!-- Pause scroll on hover -->
+  <script>
+    const scroller = document.getElementById('noticeScroller');
+    const list = scroller.querySelector('.notice-list');
+
+    scroller.addEventListener('mouseenter', () => {
+      list.style.animationPlayState = 'paused';
+    });
+
+    scroller.addEventListener('mouseleave', () => {
+      list.style.animationPlayState = 'running';
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

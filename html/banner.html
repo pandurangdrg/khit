@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KHTI College - Responsive Banner Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    /* === Responsive Banner Wrapper === */
+    .banner-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #0a1d37; /* fallback color while image loads */
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;              /* Keeps perfect proportions */
+      object-position: center top;    /* Focuses on top part (logos/text) */
+      max-height: 380px;              /* Desktop max height */
+      min-height: 180px;              /* Mobile minimum */
+      transition: transform 0.7s ease;
+    }
+
+    /* Creative hover effect (zoom + brightness) */
+    .banner-section:hover .banner-img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    /* Overlay text (optional – for title or tagline) */
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,29,55,0.4), rgba(10,29,55,0.7));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 5%;
+      pointer-events: none;
+    }
+
+    .banner-title {
+      font-size: 3.8rem;
+      font-weight: 800;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+      margin-bottom: 1rem;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .banner-subtitle {
+      font-size: 1.6rem;
+      max-width: 900px;
+      opacity: 0.95;
+      animation: fadeInUp 1.8s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .banner-img {
+        max-height: 280px;
+      }
+      .banner-title {
+        font-size: 3rem;
+      }
+      .banner-subtitle {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .banner-img {
+        max-height: 220px;
+      }
+      .banner-title {
+        font-size: 2.4rem;
+      }
+      .banner-subtitle {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .banner-img {
+        max-height: 180px;
+      }
+      .banner-title {
+        font-size: 2rem;
+      }
+      .banner-subtitle {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Content below banner */
+    main {
+      padding-top: 2rem;
+      text-align: center;
+      min-height: 100vh;
+    }
+  </style>
+
+
+  <div class="banner-section">
+    <!-- Responsive Demo Image -->
+    <img 
+      src="img/banner.png" 
+      alt="KHTI College Banner - Karnataka Handloom Technology Institute" 
+      class="banner-img"
+      loading="eager"
+      decoding="async"
+      width="2070"
+      height="1380"
+    />
+
+    
+  </div>
+
+ 

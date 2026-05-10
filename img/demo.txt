@@ -1,0 +1,50 @@
+<script>
+  const triggers = document.querySelectorAll('.mega-trigger');
+  const overlays = document.querySelectorAll('.mega-menu-overlay');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', e => {
+      e.preventDefault();
+      const target = trigger.dataset.target;
+
+      document.querySelector(`.mega-menu-overlay[data-menu="${target}"]`)
+        .classList.add('active');
+
+      document.querySelector(`.mega-menu-overlay[data-menu="${target}"] .mega-menu`)
+        .classList.add('active');
+    });
+  });
+
+  overlays.forEach(overlay => {
+    const closeBtn = overlay.querySelector('.close-btn');
+    const menu = overlay.querySelector('.mega-menu');
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      menu.classList.remove('active');
+    });
+
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        menu.classList.remove('active');
+      }
+    });
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+</script>

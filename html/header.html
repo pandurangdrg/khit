@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KHTI Narasapur - Header (Updated Positioning)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+    }
+
+    .college-header {
+      background: linear-gradient(135deg, #0a1d37 0%, #112b4e 100%);
+      color: white;
+      padding: 2rem 5%;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .emblem-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .emblem-container img {
+      max-height: 140px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .emblem-container img:hover {
+      transform: scale(1.08);
+    }
+
+    .main-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .side-logo {
+      flex: 0 0 auto;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .side-logo img {
+      max-height: 120px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .side-logo img:hover {
+      transform: scale(1.07);
+    }
+
+    .center-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .department-name {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #ffd700;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .full-name {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1.15;
+      margin: 0.4rem 0 0.8rem;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+    }
+
+    .address {
+      font-size: 1.18rem;
+      color: #c0d4ff;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 992px) {
+      .main-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .side-logo {
+        order: 1;
+      }
+
+      .center-text {
+        order: 2;
+      }
+
+      .emblem-container {
+        order: 3;
+      }
+
+      .full-name {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .college-header {
+        padding: 1.5rem 4%;
+      }
+
+      .emblem-container img {
+        max-height: 110px;
+      }
+
+      .side-logo img {
+        max-height: 90px;
+      }
+
+      .full-name {
+        font-size: 1.9rem;
+      }
+
+      .department-name {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="college-header">
+  <!-- Government Emblem - Top Center -->
+  <div class="emblem-container">
+    <img src="img/govt.png" 
+         alt="Government of Karnataka Emblem">
+  </div>
+
+  <!-- Main content: Left logo + Text + Right logo -->
+  <div class="main-content">
+    <!-- Left: Karnataka Handloom Logo -->
+    <div class="side-logo">
+      <img src="img/dept1.png" 
+           alt="Karnataka Handloom Department Logo">
+    </div>
+
+    <!-- Center Text -->
+    <div class="center-text">
+      <div class="department-name">
+        GOVERNMENT OF KARNATAKA<br>
+        DEPARTMENT OF HANDLOOMS & TEXTILES
+      </div>
+
+      <h1 class="full-name">
+        KARNATAKA HANDLOOM TECHNOLOGY INSTITUTE
+      </h1>
+
+      <div class="address">
+        NARASAPUR, GADAG - BETAGERI - 582102. Dist: Gadag
+      </div>
+    </div>
+
+    <!-- Right: KHTI Logo -->
+    <div class="side-logo">
+      <img src="img/hlogo1.png" 
+           alt="KHTI Logo">
+    </div>
+  </div>
+</div>
+
+<!-- Preview spacing -->
+<div style="height: 120vh; background: #f0f4f8;"></div>
+
+</body>
+</html>
